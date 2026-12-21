@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotchTalk: a teleprompter that lives in your MacBook notch</title>
+<meta name="description" content="Your script, three lines at a time, right under the camera. Scrolls at your pace or follows your voice. Free, no account, no network.">
+<meta name="theme-color" content="#0a0a0b">
+<meta property="og:title" content="NotchTalk">
+<meta property="og:description" content="A teleprompter that hangs from your MacBook notch. Free, no account, runs entirely on your Mac.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0b'/%3E%3Cpath d='M7 8h18v7a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3z' fill='%23fff'/%3E%3C/svg%3E">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="#top">NotchTalk</a>
+      <span class="navr"><a class="gh" href="install.html">Install guide</a></span>
+    </nav>
+    <h1 id="top">A teleprompter that lives in your notch.</h1>
+    <p class="lead">Your script, three lines at a time, right under the camera. It scrolls at your pace or follows your voice, so on a call or a recording you look at the lens while you read.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/anirbanjgupta-star/notchtalk/releases/latest/download/NotchTalk.dmg">Download for Mac</a>
+    </div>
+    <p class="meta">Version 1.0 &middot; Free &middot; macOS 13 or later &middot; Apple silicon &middot; <span id="size">248 KB</span></p>
+
+    <div class="stage" aria-hidden="true">
+      <div class="screen">
+        <div class="menubar"><span>NotchTalk</span><span>Wi-Fi</span><span>10:00</span></div>
+        <div class="panel">
+          <div class="cam"></div>
+          <div class="lines" id="lines"></div>
+          <div class="ctl">
+            <span class="dot"></span>
+            <span class="hint"></span>
+            <span class="btns"><svg class="b-scroll" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg><svg class="b-mic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><svg class="b-min" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></span>
+          </div>
+          <svg class="cur" viewBox="0 0 24 24" width="18" height="18"><path d="M4 2l15 9-6.5 1.5L9 19z" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <p class="demo-step" id="step">Move the mouse over the panel and three small buttons appear: scroll, microphone and minimize.</p>
+      </div>
+    </div>
+    <p class="caption">The panel hangs from the notch. Words you have spoken dim as you go.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="stats" aria-label="At a glance">
+      <div class="stat"><b>3</b><span>lines at a time, under the lens</span></div>
+      <div class="stat"><b>100 %</b><span>processed on your Mac</span></div>
+      <div class="stat"><b>0</b><span>accounts, servers or trackers</span></div>
+      <div class="stat"><b>0</b><span>network permission</span></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="About NotchTalk">
+      <span class="tab-thumb" aria-hidden="true"></span>
+      <button class="tab" role="tab" id="tab-what" aria-controls="what" aria-selected="true" tabindex="0">What it is</button>
+      <button class="tab" role="tab" id="tab-install" aria-controls="install" aria-selected="false" tabindex="-1">Install</button>
+      <button class="tab" role="tab" id="tab-modes" aria-controls="modes" aria-selected="false" tabindex="-1">How it works</button>
+      <button class="tab" role="tab" id="tab-privacy" aria-controls="privacy" aria-selected="false" tabindex="-1">Privacy</button>
+      <button class="tab" role="tab" id="tab-limits" aria-controls="limits" aria-selected="false" tabindex="-1">Limits</button>
+      <button class="tab" role="tab" id="tab-faq" aria-controls="faq" aria-selected="false" tabindex="-1">Questions</button>
+    </div>
+  </div>
+
+  <section id="what" role="tabpanel" aria-labelledby="tab-what" class="tabpanel first">
+    <div class="wrap narrow">
+      <h2>What is NotchTalk?</h2>
+      <p class="sub">NotchTalk is a small teleprompter for your Mac. It shows your script in a slim black panel at the very top of the screen, right under the camera (on a MacBook, that is the notch), so when you read on a video call, a recording or a talk, your eyes stay close to the lens.</p>
+      <p class="sub mt12">You paste your text and press a key. The words then move either at a steady pace you set, or by following your voice as you speak. It lives in the menu bar and works alongside Zoom, Teams or any other app.</p>
+      <p class="sub mt12"><b>Completely private.</b> Your voice, your script, everything stays on your Mac. The app has no network permission, so nothing can leave it, and there are no accounts.</p>
+      <p class="sub mt12">It is made for anyone who speaks to a camera and would rather not look away from it: presenters, speakers, teachers, founders and people recording videos.</p>
+      <p class="sub mt12"><b>For Mac only, for now.</b> NotchTalk currently runs only on Macs: macOS 13 or later, on Apple silicon. There is no Windows, iPhone or iPad version yet.</p>
+    </div>
+  </section>
+
+  <section id="install" role="tabpanel" aria-labelledby="tab-install" class="tabpanel">
+    <div class="wrap">
+      <h2>Up and running in a minute</h2>
+      <p class="sub">Four steps. Step 3 is needed because the app is not notarised by Apple, so your Mac blocks it the first time. <a href="install.html">Step-by-step guide with pictures</a>.</p>
+      <div class="steps">
+        <div class="step"><h3>Install</h3><p>Open the downloaded disk image and drag NotchTalk to Applications.</p></div>
+        <div class="step"><h3>Open it</h3><p>Double-click NotchTalk in Applications. macOS says <b>&ldquo;NotchTalk&rdquo; Not Opened</b>. This is expected. Click <b>Done</b>.</p></div>
+        <div class="step"><h3>Allow it</h3><p>Press <kbd>Cmd</kbd> <kbd>Space</kbd>, type <b>Privacy &amp; Security</b> and press <kbd>Return</kbd>. Scroll down to <b>Security</b>, click <b>Open Anyway</b> next to &ldquo;NotchTalk was blocked&rdquo;, and enter your password or Touch ID. You only do this once.</p></div>
+        <div class="step"><h3>Read</h3><p>Click the menu-bar icon, choose <b>Edit script&hellip;</b>, paste your text, then press <kbd>Ctrl</kbd> <kbd>Opt</kbd> <kbd>Space</kbd>.</p></div>
+      </div>
+      <div class="note"><b>Why the warning?</b> Apple removes it only for apps from a paid developer account, and NotchTalk is not one yet. The app does not ask for any access when it opens. The first time you switch on voice mode, macOS asks for the microphone and for speech recognition. Steady mode asks for nothing.</div>
+      <p class="sub mt24">Check your download: SHA-256 of <code>NotchTalk.dmg</code> is <code class="sha" id="sha"><!--sha-->4685dbe0a5836989e4a76dbb2632cadcebc1e8f67eed827e0c0550e42c66e0c3<!--/sha--></code></p>
+    </div>
+  </section>
+
+  <section id="modes" role="tabpanel" aria-labelledby="tab-modes" class="tabpanel">
+    <div class="wrap">
+      <h2>One small app, two ways to read</h2>
+      <p class="sub">It lives in the menu bar. There is no Dock icon and no main window, only the panel and a few keys.</p>
+      <div class="grid3">
+        <div class="card"><h3>Steady scroll</h3><p>Set a speed from slow to fast and let it run. Pause, rewind or speed up with a key.</p></div>
+        <div class="card"><h3>Follow your voice</h3><p>The text moves when you speak, skips the words you skip and holds still when you pause. Speech recognition runs on your Mac.</p></div>
+        <div class="card"><h3>Keys that work everywhere</h3><p>The shortcuts work while Zoom, Teams or any other app has the keyboard. Your call is never interrupted.</p></div>
+      </div>
+      <table aria-label="Keyboard shortcuts">
+        <tr><td><kbd>Ctrl</kbd> <kbd>Opt</kbd> <kbd>Space</kbd></td><td>Start or pause</td></tr>
+        <tr><td><kbd>Ctrl</kbd> <kbd>Opt</kbd> <kbd>&uarr;</kbd> / <kbd>&darr;</kbd></td><td>Faster / slower</td></tr>
+        <tr><td><kbd>Ctrl</kbd> <kbd>Opt</kbd> <kbd>&larr;</kbd></td><td>Rewind</td></tr>
+        <tr><td><kbd>Ctrl</kbd> <kbd>Opt</kbd> <kbd>V</kbd></td><td>Voice following on or off</td></tr>
+        <tr><td><kbd>Ctrl</kbd> <kbd>Opt</kbd> <kbd>H</kbd></td><td>Show or hide the panel</td></tr>
+        <tr><td><kbd>Ctrl</kbd> <kbd>Opt</kbd> <kbd>Q</kbd></td><td>Quit</td></tr>
+      </table>
+      <p class="sub mt20">Paste or type your script. Macs without a notch work too: the panel hangs from the top centre of the screen.</p>
+    </div>
+  </section>
+
+  <section id="privacy" role="tabpanel" aria-labelledby="tab-privacy" class="tabpanel privacy">
+    <div class="wrap">
+      <h2>Private by construction</h2>
+      <p class="sub">A script can be a draft nobody has seen. NotchTalk never sends it, or your voice, anywhere.</p>
+      <div class="grid3">
+        <div class="card"><h3>No network</h3><p>The app has no network permission, and macOS enforces that. It cannot go online, even if it wanted to.</p></div>
+        <div class="card"><h3>On-device speech</h3><p>Voice mode refuses to start if your Mac cannot recognise speech on its own. It never falls back to a server. Audio is never stored.</p></div>
+        <div class="card"><h3>Sandboxed</h3><p>macOS limits it to the microphone and its own private folder. It never asks for the camera, your files or the network.</p></div>
+      </div>
+      <p class="sub mt28">Do not take our word for it. Any Mac can show what the app is allowed to do:</p>
+<pre><span class="p">$ </span>codesign -d --entitlements - /Applications/NotchTalk.app</pre>
+      <p class="sub mt12">You will see the sandbox and the microphone, and no network entry.</p>
+    </div>
+  </section>
+
+  <section id="limits" role="tabpanel" aria-labelledby="tab-limits" class="tabpanel">
+    <div class="wrap narrow">
+      <h2>What it does not do</h2>
+      <p class="sub">An honest list, so nothing surprises you on a live call.</p>
+      <ul class="limits">
+        <li><b>Screen sharing.</b> The option to hide the panel from shares and recordings is best effort. Some capture tools may still show it. Test it on your own call before you rely on it.</li>
+        <li><b>Numbers.</b> A script with &ldquo;2026&rdquo; will not match you saying &ldquo;twenty twenty-six&rdquo;. Write numbers as words.</li>
+        <li><b>Tested on a small setup.</b> Voice following has been tried on one Mac and one voice. Accents, noisy rooms and fast speech may behave differently. Several displays are untested.</li>
+        <li><b>English voice following, one script at a time.</b> Voice following understands English; steady scrolling works with any text in any language. No cloud sync and no formatting: plain words only.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq" role="tabpanel" aria-labelledby="tab-faq" class="tabpanel">
+    <div class="wrap narrow">
+      <h2>Questions</h2>
+      <details><summary>Which Macs does it run on?</summary><p>Any Mac on macOS 13 or later. With a notch, the panel hangs from it. Without one, it hangs from the top centre. The download is built for Apple silicon, which covers every Mac with a notch. Intel Macs are not supported by this download.</p></details>
+      <details><summary>Which permissions does it ask for?</summary><p>None at launch. Only when you first switch on voice following does macOS ask for the microphone and for speech recognition. If you decline, steady mode keeps working. It never asks for the camera.</p></details>
+      <details><summary>Why does the prompter not show when I open the app?</summary><p>NotchTalk opens quietly, as a menu-bar icon only, so it never covers your screen unasked. Press <kbd>Ctrl</kbd> <kbd>Opt</kbd> <kbd>Space</kbd> or choose Show prompter in the menu. To have it appear on open, switch on &ldquo;Show the prompter when NotchTalk opens&rdquo; in Settings.</p></details>
+      <details><summary>Is there help inside the app?</summary><p>Yes. Choose Help and FAQ in the menu-bar menu: the shortcuts, voice following, settings and privacy are answered there, so you do not need to come back to this page.</p></details>
+      <details><summary>Does it work on Zoom and Teams?</summary><p>Yes. The shortcuts work while those apps have the keyboard, and the panel sits right under the camera. Whether the panel shows up in a screen share depends on the capture tool, so test it first.</p></details>
+      <details><summary>Which languages does voice mode understand?</summary><p>English, recognised on the device itself. If English is not available on-device on your Mac, voice mode refuses to start rather than send audio away. Steady mode works with any text, in any language.</p></details>
+      <details><summary>Where is my script stored?</summary><p>In one file in the app&rsquo;s private folder, readable only by your account. There are no logs, recordings or accounts.</p></details>
+      <details><summary>Is it really free?</summary><p>Yes. The app is free, with no account, no subscription and no ads. NotchTalk is provided as is, with no warranty: test it before any important call or recording.</p></details>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>Look at the lens. Read anyway.</h2>
+      <div class="btns"><a class="btn primary" href="https://github.com/anirbanjgupta-star/notchtalk/releases/latest/download/NotchTalk.dmg">Download for Mac</a></div>
+      <p class="meta">Version 1.0 &middot; Free &middot; macOS 13 or later &middot; Apple silicon</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>&copy; 2026 Anirban Gupta. All rights reserved. NotchTalk is free for personal and professional use. It is proprietary software, not open source: copying, modification, redistribution and resale are not permitted without written permission. NotchTalk is provided &ldquo;as is&rdquo;, without warranty of any kind, and its use is at your own risk. Do not rely on it to keep a script hidden from screen sharing.</p>
+    <p class="social">By Anirban Gupta: <a href="https://www.linkedin.com/in/anirbanjgupta/" rel="noopener noreferrer">LinkedIn</a> &middot; <a href="https://github.com/anirbanjgupta-star" rel="noopener noreferrer">GitHub</a></p>
+    <p>Questions and bugs: <a href="mailto:helpdesk.aj8@gmail.com">helpdesk.aj8@gmail.com</a></p>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
